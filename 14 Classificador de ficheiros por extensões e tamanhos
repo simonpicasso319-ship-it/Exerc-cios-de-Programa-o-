@@ -1,0 +1,61 @@
+# Entrada de dados
+nome = input("Introduza o nome do ficheiro: ").lower()
+tamanho = float(input("Introduza o tamanho do ficheiro em MB: "))
+
+# Extrair extensão
+extensao = nome.split(".")
+
+# Identificar extensão
+if len(extensao) >= 3 and extensao[-1] == "gz":
+    extensao = ".".join(extensao[-2:])
+else:
+    extensao = extensao[-1]
+
+# Classificação com match-case
+match extensao:
+
+    case "pdf" | "doc" | "docx" | "txt":
+        categoria = "Documento"
+        limite = 20
+
+    case "jpg" | "jpeg" | "png" | "raw":
+        categoria = "Imagem"
+        limite = 15
+
+    case "zip" | "rar" | "tar.gz":
+        categoria = "Arquivo Compactado"
+        limite = 100
+
+    case "py" | "java" | "c" | "cpp":
+        categoria = "Código-Fonte"
+        limite = 10
+
+    case _:
+        categoria = "Formato desconhecido"
+        limite = 0
+
+# Apresentar resultado
+print("\n--- RESULTADO ---")
+print("Ficheiro:", nome)
+print("Extensão:", extensao)
+print("Categoria:", categoria)
+
+# Verificar limite utilizando guardas
+match categoria:
+    case "Documento" if tamanho > limite:
+        print("ALERTA: Excede o limite de envio de 20 MB!")
+
+    case "Imagem" if tamanho > limite:
+        print("ALERTA: Excede o limite de envio de 15 MB!")
+
+    case "Arquivo Compactado" if tamanho > limite:
+        print("ALERTA: Excede o limite de envio de 100 MB!")
+
+    case "Código-Fonte" if tamanho > limite:
+        print("ALERTA: Excede o limite de envio de 10 MB!")
+
+    case "Formato desconhecido":
+        print("ALERTA: Formato de ficheiro não suportado.")
+
+    case _:
+        print("Ficheiro dentro do limite permitido.")
