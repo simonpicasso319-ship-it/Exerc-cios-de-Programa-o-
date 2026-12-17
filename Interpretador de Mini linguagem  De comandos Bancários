@@ -1,0 +1,84 @@
+# Saldos simulados
+conta_a = 150000
+conta_b = 80000
+
+# Valores mínimos e máximos
+min_transferencia = 1000
+max_transferencia = 500000
+
+min_levantamento = 500
+max_levantamento = 200000
+
+# Taxa de transferência interbancária
+taxa = 0.02  # 2%
+
+print("=== SISTEMA BANCÁRIO ===")
+print("Comandos disponíveis:")
+print("TRANSFERIR valor DE conta_a PARA conta_b")
+print("LEVANTAR valor")
+print("SALDO")
+
+comando = input("\nIntroduza o comando: ").upper().split()
+
+match comando:
+
+    # Transferência bancária
+    case ["TRANSFERIR", valor, "DE", origem, "PARA", destino]:
+        valor = float(valor)
+
+        if valor < min_transferencia or valor > max_transferencia:
+            print("Erro: valor de transferência inválido.")
+
+        elif origem not in ["CONTA_A", "CONTA_B"] or destino not in ["CONTA_A", "CONTA_B"]:
+            print("Erro: conta inexistente.")
+
+        elif origem == destino:
+            print("Erro: não pode transferir para a mesma conta.")
+
+        else:
+            saldo_origem = conta_a if origem == "CONTA_A" else conta_b
+
+            # Verificar taxa interbancária
+            if origem.split("_")[0] != destino.split("_")[0]:
+                custo = valor * taxa
+            else:
+                custo = 0
+
+            total = valor + custo
+
+            if saldo_origem >= total:
+                if origem == "CONTA_A":
+                    conta_a -= total
+                    conta_b += valor
+                else:
+                    conta_b -= total
+                    conta_a += valor
+
+                print("Transferência realizada com sucesso.")
+                print("Valor transferido:", valor, "Kz")
+                print("Taxa:", custo, "Kz")
+            else:
+                print("Erro: saldo insuficiente.")
+
+    # Levantamento
+    case ["LEVANTAR", valor]:
+        valor = float(valor)
+
+        if valor < min_levantamento or valor > max_levantamento:
+            print("Erro: valor de levantamento inválido.")
+
+        elif conta_a >= valor:
+            conta_a -= valor
+            print("Levantamento realizado com sucesso.")
+            print("Novo saldo:", conta_a, "Kz")
+
+        else:
+            print("Erro: saldo insuficiente.")
+
+    # Consulta de saldo
+    case ["SALDO"]:
+        print("Saldo da conta A:", conta_a, "Kz")
+        print("Saldo da conta B:", conta_b, "Kz")
+
+    case _:
+        print("Erro: comando inválido.")
