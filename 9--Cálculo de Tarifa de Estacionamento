@@ -1,0 +1,44 @@
+# Entrada de dados
+hora_entrada = int(input("Hora de entrada: "))
+minuto_entrada = int(input("Minuto de entrada: "))
+
+hora_saida = int(input("Hora de saída: "))
+minuto_saida = int(input("Minuto de saída: "))
+
+# Tarifas (valores de exemplo em Kz)
+taxa_fixa = 500
+taxa_30_min = 200
+teto_diario = 3000
+
+# Converter horas e minutos em minutos
+entrada = hora_entrada * 60 + minuto_entrada
+saida = hora_saida * 60 + minuto_saida
+
+# Calcular permanência
+permanencia = saida - entrada
+
+# Verificar se passou da meia-noite
+if permanencia < 0:
+    permanencia = permanencia + 1440
+
+print("Tempo de permanência:", permanencia, "minutos")
+
+# Calcular tarifa
+if permanencia <= 15:
+    tarifa = 0
+    print("Estacionamento gratuito.")
+
+elif permanencia <= 60:
+    tarifa = taxa_fixa
+    print("Aplicada taxa fixa.")
+
+elif permanencia <= 240:
+    fracoes = (permanencia - 60 + 29) // 30
+    tarifa = taxa_fixa + fracoes * taxa_30_min
+    print("Cobrança por frações de 30 minutos.")
+
+else:
+    tarifa = teto_diario
+    print("Aplicado teto diário.")
+
+print("Total a pagar:", tarifa, "Kz")
