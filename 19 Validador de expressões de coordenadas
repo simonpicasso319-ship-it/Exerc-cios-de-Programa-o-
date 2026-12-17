@@ -1,0 +1,42 @@
+# Ler coordenadas
+latitude = float(input("Introduza a latitude: "))
+longitude = float(input("Introduza a longitude: "))
+
+hemisferio_lat = input("Hemisfério da latitude (N/S): ").upper()
+hemisferio_lon = input("Hemisfério da longitude (E/W): ").upper()
+
+# Criar tupla
+coordenadas = (latitude, longitude, hemisferio_lat, hemisferio_lon)
+
+# Validar coordenadas
+if not (0 <= latitude <= 90):
+    print("Erro: latitude fora do intervalo permitido.")
+
+elif not (0 <= longitude <= 180):
+    print("Erro: longitude fora do intervalo permitido.")
+
+elif hemisferio_lat not in ("N", "S"):
+    print("Erro: hemisfério da latitude inválido.")
+
+elif hemisferio_lon not in ("E", "W"):
+    print("Erro: hemisfério da longitude inválido.")
+
+else:
+    print("Coordenadas válidas:", coordenadas)
+
+    # Classificar latitude
+    if latitude == 0:
+        print("Localização: Equador.")
+
+    elif latitude >= 66.5:
+        print("Localização: Círculos Polares.")
+
+    elif latitude <= 23.5:
+        print("Localização: Trópicos.")
+
+    else:
+        print("Localização: Zonas Temperadas.")
+
+    # Classificar longitude
+    if longitude == 0:
+        print("Localização: Meridiano de Greenwich.")
